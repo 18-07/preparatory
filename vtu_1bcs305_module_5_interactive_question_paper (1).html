@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTU 2025 Scheme | 1BCS305 DSA Module – 5 Question Paper</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        vtu: {
+                            navy: '#0f294a',
+                            blue: '#1d4ed8',
+                            gold: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & print styles */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .question-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                margin-bottom: 14px !important;
+            }
+            .eval-key-panel {
+                border-top: 1px dashed #94a3b8 !important;
+                background: #f8fafc !important;
+            }
+            header, main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar (Hidden on Print) -->
+    <nav class="no-print sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-xs font-bold tracking-wider uppercase">VTU 2025 Scheme</span>
+                <span class="text-sm font-semibold text-slate-200 hidden sm:inline">1BCS305 &bull; Data Structures &amp; Applications</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="blueprint-modal-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Blueprint Summary</span>
+                </button>
+                <button id="toggle-all-keys-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span id="toggle-all-keys-label">Reveal All Keys</span>
+                </button>
+                <button id="print-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Print / Save as PDF</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Official VTU Paper Header Card -->
+        <header class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden mb-6">
+            <!-- Top USN Strip -->
+            <div class="bg-slate-100/80 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <label for="usn-0" class="text-xs font-bold uppercase tracking-wider text-slate-700">USN:</label>
+                    <div id="usn-grid" class="flex items-center gap-1" aria-label="10-character University Seat Number">
+                        <!-- 10 interactive USN boxes injected via JS -->
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                    <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-800">Course Code: <strong class="font-mono text-indigo-700">1BCS305</strong></span>
+                    <span class="px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900">VTU 2025 Scheme</span>
+                </div>
+            </div>
+
+            <!-- University Title & Metadata -->
+            <div class="p-5 sm:p-7 text-center border-b border-slate-200">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-indigo-700 mb-1">
+                    Visvesvaraya Technological University, Belagavi
+                </p>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-1">
+                    B.E. Third Semester Examination &mdash; Question Bank / Assessment Paper
+                </h1>
+                <p class="text-sm sm:text-base font-semibold text-slate-700">
+                    Course Title: <span class="text-slate-900 font-bold">DATA STRUCTURES AND APPLICATIONS</span> (1BCS305)
+                </p>
+                <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+                    <span class="px-3 py-1 rounded-full bg-slate-900 text-white">MODULE – 5</span>
+                    <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">10 Questions (3 Easy &bull; 3 Medium &bull; 4 Hard)</span>
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Total Marks: 82 &bull; CO5</span>
+                </div>
+            </div>
+
+            <!-- Module 5 Syllabus Coverage Banner -->
+            <div class="px-5 sm:px-7 py-3.5 bg-slate-50/70 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <strong class="text-slate-800">Syllabus Coverage (Module 5 &mdash; 1BCS305):</strong>
+                <span class="font-medium text-slate-700">Graphs:</span> The Graph Abstract Data Types, Elementary Graph Operations (BFS, DFS, Connected Components).
+                <span class="font-medium text-slate-700">Hashing:</span> Introduction, Static Hashing, Dynamic Hashing (Extendible &amp; Linear Hashing).
+                <span class="font-medium text-slate-700">Priority Queues:</span> Single and Double-Ended Priority Queues, Leftist Trees (Height-Biased &amp; Weight-Biased).
+            </div>
+        </header>
+
+        <!-- Interactive Control Panel: Progress Tracker, Difficulty Tabs & Search (Hidden on Print) -->
+        <section class="no-print bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 mb-6 space-y-4">
+            <!-- Self-Assessment Progress Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Self-Assessment Practice Tracker</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Check off questions as you solve them to track your readiness</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <span id="practiced-count-text" class="text-xs sm:text-sm font-bold text-slate-800">0 / 10 Attempted</span>
+                        <span class="text-slate-300 mx-1.5">|</span>
+                        <span id="practiced-marks-text" class="text-xs sm:text-sm font-bold text-indigo-600">0 / 82 Marks</span>
+                    </div>
+                    <button id="reset-progress-btn" type="button" class="text-xs font-medium text-slate-400 hover:text-rose-600 underline transition-colors" title="Reset practiced progress">
+                        Reset
+                    </button>
+                </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="practice-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <!-- Filter Tabs & Search Bar -->
+            <div class="pt-1 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <!-- Difficulty Filter Pills -->
+                <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter questions by difficulty">
+                    <button type="button" data-filter="ALL" class="filter-tab active px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition-all">
+                        All Questions (10)
+                    </button>
+                    <button type="button" data-filter="EASY" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition-all">
+                        Easy [3] &bull; 6M
+                    </button>
+                    <button type="button" data-filter="MEDIUM" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition-all">
+                        Medium [3] &bull; 8M
+                    </button>
+                    <button type="button" data-filter="HARD" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200 transition-all">
+                        Hard [4] &bull; 10M
+                    </button>
+                </div>
+
+                <!-- Keyword Search Input -->
+                <div class="relative w-full md:w-72">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input id="search-input" type="text" placeholder="Search topic, BFS, hashing, leftist..." class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                    <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Clear search">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State for Search -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center mb-6">
+            <p class="text-base font-bold text-slate-800 mb-1">No matching questions found</p>
+            <p class="text-xs sm:text-sm text-slate-500 mb-4">Try clearing your search keyword or switching back to "All Questions".</p>
+            <button id="reset-filters-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+                Show All 10 Questions
+            </button>
+        </div>
+
+        <!-- Questions List Container -->
+        <section id="questions-container" class="space-y-4">
+            <!-- Question Cards dynamically rendered here -->
+        </section>
+
+        <!-- Print-Only Blueprint Footer -->
+        <section class="hidden print-only mt-8 pt-6 border-t-2 border-slate-800">
+            <h2 class="text-sm font-bold uppercase tracking-wider mb-3">Module – 5 Assessment Blueprint Summary (1BCS305)</h2>
+            <table class="w-full text-xs border-collapse border border-slate-400">
+                <thead>
+                    <tr class="bg-slate-100">
+                        <th class="border border-slate-400 p-2 text-left">Difficulty Tier</th>
+                        <th class="border border-slate-400 p-2 text-left">Question Numbers</th>
+                        <th class="border border-slate-400 p-2 text-center">Count</th>
+                        <th class="border border-slate-400 p-2 text-center">Bloom's Level</th>
+                        <th class="border border-slate-400 p-2 text-right">Total Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="border border-slate-400 p-2 font-semibold">Easy</td>
+                        <td class="border border-slate-400 p-2">Q.1, Q.2, Q.3</td>
+                        <td class="border border-slate-400 p-2 text-center">3</td>
+                        <td class="border border-slate-400 p-2 text-center">L1 – L2</td>
+                        <td class="border border-slate-400 p-2 text-right">18 Marks (6 &times; 3)</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 p-2 font-semibold">Medium</td>
+                        <td class="border border-slate-400 p-2">Q.4, Q.5, Q.6</td>
+                        <td class="border border-slate-400 p-2 text-center">3</td>
+                        <td class="border border-slate-400 p-2 text-center">L3</td>
+                        <td class="border border-slate-400 p-2 text-right">24 Marks (8 &times; 3)</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-400 p-2 font-semibold">Hard</td>
+                        <td class="border border-slate-400 p-2">Q.7, Q.8, Q.9, Q.10</td>
+                        <td class="border border-slate-400 p-2 text-center">4</td>
+                        <td class="border border-slate-400 p-2 text-center">L4 – L5</td>
+                        <td class="border border-slate-400 p-2 text-right">40 Marks (10 &times; 4)</td>
+                    </tr>
+                    <tr class="bg-slate-100 font-bold">
+                        <td class="border border-slate-400 p-2">TOTAL</td>
+                        <td class="border border-slate-400 p-2">Q.1 – Q.10</td>
+                        <td class="border border-slate-400 p-2 text-center">10</td>
+                        <td class="border border-slate-400 p-2 text-center">L1 – L5 (CO5)</td>
+                        <td class="border border-slate-400 p-2 text-right">82 Marks</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Blueprint Summary Modal -->
+    <div id="blueprint-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 id="modal-title" class="text-base font-bold">Question Paper Blueprint &amp; Bloom's Breakdown</h3>
+                    <p class="text-xs text-slate-300">VTU 2025 Scheme &bull; 1BCS305 (Module – 5: CO5)</p>
+                </div>
+                <button id="close-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+                <!-- Difficulty Distribution Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-xs sm:text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">Difficulty Tier</th>
+                                <th class="px-4 py-3">Questions</th>
+                                <th class="px-4 py-3 text-center">Count</th>
+                                <th class="px-4 py-3 text-center">Bloom's Level</th>
+                                <th class="px-4 py-3 text-right">Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">EASY</span></td>
+                                <td class="px-4 py-3 font-medium">Q.1, Q.2, Q.3</td>
+                                <td class="px-4 py-3 text-center">3</td>
+                                <td class="px-4 py-3 text-center font-mono text-xs">L1 – L2</td>
+                                <td class="px-4 py-3 text-right font-semibold">18 (6 &times; 3)</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">MEDIUM</span></td>
+                                <td class="px-4 py-3 font-medium">Q.4, Q.5, Q.6</td>
+                                <td class="px-4 py-3 text-center">3</td>
+                                <td class="px-4 py-3 text-center font-mono text-xs">L3</td>
+                                <td class="px-4 py-3 text-right font-semibold">24 (8 &times; 3)</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">HARD</span></td>
+                                <td class="px-4 py-3 font-medium">Q.7, Q.8, Q.9, Q.10</td>
+                                <td class="px-4 py-3 text-center">4</td>
+                                <td class="px-4 py-3 text-center font-mono text-xs">L4 – L5</td>
+                                <td class="px-4 py-3 text-right font-semibold">40 (10 &times; 4)</td>
+                            </tr>
+                            <tr class="bg-slate-50 font-bold text-slate-900">
+                                <td class="px-4 py-3">TOTAL</td>
+                                <td class="px-4 py-3">Q.1 – Q.10</td>
+                                <td class="px-4 py-3 text-center">10</td>
+                                <td class="px-4 py-3 text-center font-mono text-xs">L1 – L5 (CO5)</td>
+                                <td class="px-4 py-3 text-right text-indigo-700">82 Marks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bloom's Taxonomy Visual Bars -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Bloom's Taxonomy Weightage Distribution</h4>
+                    <div class="space-y-2 text-xs">
+                        <div>
+                            <div class="flex justify-between font-medium mb-1">
+                                <span>L1 &amp; L2 (Remember / Understand &mdash; Q.1, Q.2, Q.3)</span>
+                                <span class="font-bold text-emerald-700">18 Marks (22.0%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full" style="width: 22%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-medium mb-1">
+                                <span>L3 (Apply &mdash; Q.4, Q.5, Q.6)</span>
+                                <span class="font-bold text-amber-700">24 Marks (29.3%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-amber-500 rounded-full" style="width: 29.3%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-medium mb-1">
+                                <span>L4 &amp; L5 (Analyze / Evaluate &mdash; Q.7, Q.8, Q.9, Q.10)</span>
+                                <span class="font-bold text-rose-700">40 Marks (48.7%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-rose-500 rounded-full" style="width: 48.7%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button id="modal-done-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+                    Close Summary
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="no-print py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-10">
+        <p>Visvesvaraya Technological University (VTU) 2025 Scheme &bull; Course Code: <span class="font-mono text-slate-600">1BCS305</span> &bull; Module – 5 Interactive Assessment</p>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        /**
+         * Complete Dataset of 10 Module-5 Questions for 1BCS305 (VTU 2025 Scheme)
+         */
+        const questionsData = [
+            {
+                id: 1,
+                qNo: "Q.1",
+                topic: "Graphs — Graph ADT & Representations",
+                difficulty: "EASY",
+                marks: 6,
+                bl: "L1",
+                co: "CO5",
+                promptHtml: `
+                    <p class="mb-2">Define a <strong>Graph Abstract Data Type (ADT)</strong>. Differentiate between directed and undirected graphs, and illustrate the <strong>Adjacency Matrix</strong> and <strong>Adjacency List</strong> representations for a 4-vertex undirected graph with edges <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">{(0,1), (0,2), (1,2), (2,3)}</code>.</p>
+                `,
+                evaluationKeyHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>Graph ADT Definition (2 Marks):</strong> A graph $G = (V, E)$ consists of a finite, non-empty set of vertices $V$ and a set of edges $E$ connecting pairs of vertices, supporting operations such as <code>create()</code>, <code>insertVertex()</code>, <code>insertEdge()</code>, <code>deleteVertex()</code>, <code>deleteEdge()</code>, <code>isEmpty()</code>, and <code>adjacent(v)</code>.</li>
+                        <li><strong>Directed vs. Undirected Graphs (2 Marks):</strong> In an undirected graph, edges are unordered pairs $(u, v) = (v, u)$ with symmetric relationships; in a directed graph (digraph), edges are ordered pairs $\\langle u, v \\rangle$ where $u$ is the tail and $v$ is the head.</li>
+                        <li><strong>Representations (2 Marks):</strong>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1.5 font-mono text-xs">
+                                <div class="p-2.5 bg-white rounded-lg border border-slate-200">
+                                    <div class="font-bold text-slate-800 mb-1">4&times;4 Adjacency Matrix:</div>
+                                    <pre class="leading-relaxed">  0 1 2 3
+0 [0 1 1 0]
+1 [1 0 1 0]
+2 [1 1 0 1]
+3 [0 0 1 0]</pre>
+                                </div>
+                                <div class="p-2.5 bg-white rounded-lg border border-slate-200">
+                                    <div class="font-bold text-slate-800 mb-1">Adjacency List:</div>
+                                    <pre class="leading-relaxed">0 &rarr; 1 &rarr; 2 &rarr; NULL
+1 &rarr; 0 &rarr; 2 &rarr; NULL
+2 &rarr; 0 &rarr; 1 &rarr; 3 &rarr; NULL
+3 &rarr; 2 &rarr; NULL</pre>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                `
+            },
+            {
+                id: 2,
+                qNo: "Q.2",
+                topic: "Hashing — Fundamentals & Hash Functions",
+                difficulty: "EASY",
+                marks: 6,
+                bl: "L2",
+                co: "CO5",
+                promptHtml: `
+                    <p>Define <strong>hashing</strong>, <strong>hash table</strong>, and <strong>hash collision</strong>. Explain the <strong>Division Method</strong> and <strong>Mid-Square Method</strong> of hash function construction with a suitable numerical example for a hash table of size <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">M = 10</code>.</p>
+                `,
+                evaluationKeyHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>Core Definitions (3 Marks):</strong>
+                            <em>Hashing</em> is the technique of mapping a large key space into fixed-size table indices using a hash function $H(k)$. A <em>Hash Table</em> is an array-based data structure storing key-value pairs at computed bucket indices. A <em>Hash Collision</em> occurs when two distinct keys $k_1 \\neq k_2$ map to the same index, i.e., $H(k_1) = H(k_2)$.</li>
+                        <li><strong>Division Method (1.5 Marks):</strong> Computed as $H(k) = k \\bmod M$. For $M = 10$ and key $k = 47$, $H(47) = 47 \\bmod 10 = 7$. (Note: Prime divisors $M$ generally minimize clustering).</li>
+                        <li><strong>Mid-Square Method (1.5 Marks):</strong> Square the key $k$ and extract $r$ middle digits where $M = 10^r$. For $M = 10$ ($r = 1$) and key $k = 24$: $k^2 = 576 \\rightarrow$ middle digit is <strong>7</strong>, so $H(24) = 7$.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                qNo: "Q.3",
+                topic: "Priority Queues — Single & Double-Ended",
+                difficulty: "EASY",
+                marks: 6,
+                bl: "L2",
+                co: "CO5",
+                promptHtml: `
+                    <p>Define a <strong>Priority Queue</strong>. Distinguish between a <strong>Single-Ended Priority Queue (SEPQ)</strong> and a <strong>Double-Ended Priority Queue (DEPQ)</strong>, and list any <strong>four real-world computing applications</strong> where priority queues are essential.</p>
+                `,
+                evaluationKeyHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>Priority Queue Definition (1.5 Marks):</strong> An abstract data type in which every element has an associated priority key, and elements are served in order of their priority (highest or lowest key first) rather than strict FIFO arrival order.</li>
+                        <li><strong>SEPQ vs. DEPQ (2.5 Marks):</strong>
+                            <div class="mt-1 p-2.5 bg-white rounded-lg border border-slate-200 text-xs">
+                                <strong>SEPQ:</strong> Supports <code>insert(x)</code> and deletion from <em>one</em> extremity only &mdash; either <code>deleteMin()</code> (Min-PQ) or <code>deleteMax()</code> (Max-PQ). Typically implemented with a binary heap or leftist tree.<br>
+                                <strong>DEPQ:</strong> Supports <code>insert(x)</code> along with <em>both</em> <code>deleteMin()</code> and <code>deleteMax()</code> (plus <code>findMin()</code> and <code>findMax()</code>). Implemented using Min-Max Heaps, Deaps, or Interval Heaps.
+                            </div>
+                        </li>
+                        <li><strong>Four Computing Applications (2 Marks):</strong> (1) Operating System preemptive CPU &amp; process scheduling, (2) Dijkstra's shortest-path &amp; Prim's MST graph algorithms, (3) Huffman data compression tree construction, and (4) Network router QoS packet scheduling / discrete-event simulation.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 4,
+                qNo: "Q.4",
+                topic: "Graphs — Elementary Graph Operations (BFS & DFS)",
+                difficulty: "MEDIUM",
+                marks: 8,
+                bl: "L3",
+                co: "CO5",
+                promptHtml: `
+                    <p class="mb-2">Write a <strong>C function</strong> to perform <strong>Breadth-First Search (BFS)</strong> traversal of a graph represented using an adjacency list. Trace both <strong>BFS</strong> and <strong>Depth-First Search (DFS)</strong> traversals starting from vertex <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">A</code> on an undirected graph with vertices <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">{A, B, C, D, E, F}</code> and edges <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">{(A,B), (A,C), (B,D), (B,E), (C,E), (D,F), (E,F)}</code>.</p>
+                `,
+                evaluationKeyHtml: `
+                    <div class="space-y-2.5 text-slate-700">
+                        <div>
+                            <strong>1. C Function for Adjacency-List BFS (4 Marks):</strong>
+                            <pre class="mt-1 p-3 bg-slate-900 text-slate-100 rounded-lg font-mono text-xs overflow-x-auto leading-relaxed">void bfs(Node* adj[], int n, int start) {
+    int visited[MAX] = {0}, queue[MAX], front = 0, rear = 0;
+    visited[start] = 1;
+    queue[rear++] = start;
+    while (front &lt; rear) {
+        int u = queue[front++];
+        printf("%d ", u);
+        for (Node* p = adj[u]; p != NULL; p = p-&gt;next) {
+            if (!visited[p-&gt;vertex]) {
+                visited[p-&gt;vertex] = 1;
+                queue[rear++] = p-&gt;vertex;
+            }
+        }
+    }
+}</pre>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>BFS Trace from A (2 Marks):</strong> Queue progression: <code>[A]</code> &rarr; visit A, enqueue B, C &rarr; visit B, enqueue D, E &rarr; visit C (E already visited) &rarr; visit D, enqueue F &rarr; visit E &rarr; visit F. <strong>Order:</strong> <code class="font-mono font-bold text-indigo-700">A, B, C, D, E, F</code>.</li>
+                            <li><strong>DFS Trace from A (2 Marks):</strong> Recursive/Stack progression (alphabetical tie-break): A &rarr; B &rarr; D &rarr; F &rarr; E &rarr; C (backtrack). <strong>Order:</strong> <code class="font-mono font-bold text-indigo-700">A, B, D, F, E, C</code>.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                qNo: "Q.5",
+                topic: "Hashing — Static Hashing & Collision Resolution",
+                difficulty: "MEDIUM",
+                marks: 8,
+                bl: "L3",
+                co: "CO5",
+                promptHtml: `
+                    <p class="mb-2">Given the hash function <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">H(k) = k mod 11</code> and the sequence of keys <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">{26, 37, 15, 48, 59, 70, 81, 92}</code>, insert the keys sequentially into a hash table of size <strong>11</strong> using:</p>
+                    <ol class="list-[lower-alpha] pl-6 space-y-1 mb-2 font-medium text-slate-800">
+                        <li>Linear Probing</li>
+                        <li>Quadratic Probing using <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">H(k, i) = (H(k) + i&sup2;) mod 11</code></li>
+                    </ol>
+                    <p>Compute the <strong>total number of collisions</strong> and <strong>average probe count</strong> for both techniques.</p>
+                `,
+                evaluationKeyHtml: `
+                    <div class="space-y-2 text-slate-700">
+                        <p><strong>Initial Hash Values:</strong> Notice every key satisfies $k \\equiv 4 \\pmod{11}$, so $H(k) = 4$ for all 8 keys!</p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>(a) Linear Probing (4 Marks):</strong>
+                                <div class="mt-1 p-2.5 bg-white rounded-lg border border-slate-200 font-mono text-xs overflow-x-auto">
+                                    26&rarr;idx 4 (0 col, 1 probe) | 37&rarr;idx 5 (1 col, 2 probes) | 15&rarr;idx 6 (2 col, 3 probes) | 48&rarr;idx 7 (3 col, 4 probes)<br>
+                                    59&rarr;idx 8 (4 col, 5 probes) | 70&rarr;idx 9 (5 col, 6 probes) | 81&rarr;idx 10 (6 col, 7 probes) | 92&rarr;idx 0 (7 col, 8 probes)<br>
+                                    <strong>Table:</strong> [0:92, 1:-, 2:-, 3:-, 4:26, 5:37, 6:15, 7:48, 8:59, 9:70, 10:81]<br>
+                                    <strong>Total Collisions:</strong> 0+1+2+3+4+5+6+7 = <strong>28</strong> | <strong>Total Probes:</strong> 36 | <strong>Avg Probes:</strong> 36/8 = <strong>4.50</strong>
+                                </div>
+                            </li>
+                            <li><strong>(b) Quadratic Probing $(4 + i^2) \\bmod 11$ (4 Marks):</strong>
+                                <div class="mt-1 p-2.5 bg-white rounded-lg border border-slate-200 font-mono text-xs overflow-x-auto">
+                                    &bull; 26: i=0 &rarr; <strong>idx 4</strong> (0 col, 1 probe)<br>
+                                    &bull; 37: i=0(4&times;), i=1 &rarr; <strong>idx 5</strong> (1 col, 2 probes)<br>
+                                    &bull; 15: i=0(4&times;), i=1(5&times;), i=2 &rarr; <strong>idx 8</strong> (2 col, 3 probes)<br>
+                                    &bull; 48: i=0(4&times;), i=1(5&times;), i=2(8&times;), i=3 &rarr; (4+9)%11 = <strong>idx 2</strong> (3 col, 4 probes)<br>
+                                    &bull; 59: i=0(4&times;), i=1(5&times;), i=2(8&times;), i=3(2&times;), i=4 &rarr; (4+16)%11 = <strong>idx 9</strong> (4 col, 5 probes)<br>
+                                    &bull; 70: i=0..4(&times;), i=5 &rarr; (4+25)%11 = <strong>idx 7</strong> (5 col, 6 probes)<br>
+                                    &bull; 81: i=0..5(&times;), i=6(7&times;), i=7(9&times;), i=8(2&times;), i=9(8&times;), i=10(5&times;) &rarr; <em>fails to find empty slot (quadratic cycle of length 6: {4,5,8,2,9,7})</em>.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                qNo: "Q.6",
+                topic: "Priority Queues — Height-Biased Leftist Trees",
+                difficulty: "MEDIUM",
+                marks: 8,
+                bl: "L3",
+                co: "CO5",
+                promptHtml: `
+                    <p>Define <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">shortest(x)</code> for a node <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">x</code> in an extended binary tree and state the structural property of a <strong>Height-Biased Leftist Tree (HBLT)</strong>. Melding (merging) two min-leftist trees <strong>T1</strong> (root <code>7</code>, left child <code>12</code>, right child <code>15</code>) and <strong>T2</strong> (root <code>9</code>, left child <code>14</code>, right child <code>20</code>), illustrate each step of the meld operation and show the final leftist tree.</p>
+                `,
+                evaluationKeyHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>Definitions &amp; HBLT Property (3 Marks):</strong>
+                            <code>shortest(x)</code> is the length of a shortest path from node $x$ to an external (NULL) node, defined recursively as <code>shortest(NULL) = 0</code> and <code>shortest(x) = 1 + min(shortest(x-&gt;left), shortest(x-&gt;right))</code>. A binary tree is an HBLT iff for every internal node $x$, <code>shortest(x-&gt;left) &ge; shortest(x-&gt;right)</code>.</li>
+                        <li><strong>Step-by-Step Meld of T1 &amp; T2 (5 Marks):</strong>
+                            <ol class="list-decimal pl-5 mt-1 space-y-1 text-xs">
+                                <li>Compare roots: <code>7 &lt; 9</code> &rarr; keep <code>7</code> as root; recursively meld <code>T1-&gt;right</code> (node <code>15</code>) with <code>T2</code> (root <code>9</code>).</li>
+                                <li>Compare <code>15</code> and <code>9</code>: <code>9 &lt; 15</code> &rarr; keep <code>9</code>; recursively meld <code>T2-&gt;right</code> (node <code>20</code>) with node <code>15</code>.</li>
+                                <li>Compare <code>20</code> and <code>15</code>: <code>15 &lt; 20</code> &rarr; keep <code>15</code>; meld <code>15-&gt;right</code> (NULL) with <code>20</code> &rarr; returns <code>20</code> as right child of <code>15</code>.</li>
+                                <li><strong>Bottom-Up Leftist Restoration:</strong>
+                                    <br>&bull; At node <code>15</code>: <code>shortest(left=NULL)=0 &lt; shortest(right=20)=1</code> &rarr; <strong>swap children</strong>! Now <code>15-&gt;left = 20</code>, <code>15-&gt;right = NULL</code>, <code>shortest(15) = 1</code>.
+                                    <br>&bull; At node <code>9</code>: attach <code>15</code> as right child. <code>shortest(left=14)=1</code>, <code>shortest(right=15)=1</code> (valid, no swap needed), <code>shortest(9) = 2</code>.
+                                    <br>&bull; At root <code>7</code>: attach <code>9</code> as right child. <code>shortest(left=12)=1 &lt; shortest(right=9)=2</code> &rarr; <strong>swap children</strong>! Final root <code>7</code> has <strong>left subtree rooted at 9</strong> (left 14, right 15 &rarr; left 20) and <strong>right child 12</strong>, with <code>shortest(7) = 2</code>.
+                                </li>
+                            </ol>
+                        </li>
+                    </ul>
+                `
+            },
+            {
+                id: 7,
+                qNo: "Q.7",
+                topic: "Hashing — Dynamic Hashing (Extendible Hashing)",
+                difficulty: "HARD",
+                marks: 10,
+                bl: "L4",
+                co: "CO5",
+                promptHtml: `
+                    <p class="mb-2">Analyze why static hashing degrades for dynamically growing databases. Explain <strong>Dynamic Hashing</strong> using directories and buckets (<strong>Extendible Hashing</strong>) with <strong>global depth (<code class="font-mono">d</code>)</strong> and <strong>local depth (<code class="font-mono">d'</code>)</strong>. Insert the following keys with 4-bit binary hash prefixes into an initially empty extendible hash table with <strong>bucket capacity = 2</strong>, showing directory doubling and bucket splits at each step:</p>
+                    <div class="p-2.5 bg-slate-100 rounded-lg font-mono text-xs text-slate-800">
+                        Keys &amp; Hash Prefixes: <strong>K1(0010)</strong>, <strong>K2(1011)</strong>, <strong>K3(0110)</strong>, <strong>K4(0001)</strong>, <strong>K5(1100)</strong>, <strong>K6(0011)</strong>
+                    </div>
+                `,
+                evaluationKeyHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>Static Hashing Degradation (2 Marks):</strong> Fixed table size $M$ causes load factor $\\alpha = n/M$ to grow unboundedly as records increase, leading to long overflow chains ($O(n)$ search) or expensive stop-the-world full-table rehashing.</li>
+                        <li><strong>Extendible Hashing Mechanics (3 Marks):</strong> Uses a directory of $2^d$ pointers indexed by the $d$ most significant bits (<strong>global depth $d$</strong>). Each bucket stores a <strong>local depth $d'$</strong> ($d' \\le d$), meaning all keys in that bucket share the same $d'$-bit prefix. On bucket overflow: if $d' &lt; d$, split the bucket and increment $d'$; if $d' = d$, double the directory ($d \\leftarrow d + 1$) and split the overflowing bucket.</li>
+                        <li><strong>Step-by-Step Insertion Trace (Capacity = 2) (5 Marks):</strong>
+                            <ol class="list-decimal pl-5 mt-1 space-y-1 text-xs font-mono">
+                                <li><strong>Initial:</strong> d = 0, Bucket B0 (d'=0): [].</li>
+                                <li><strong>Insert K1(0010), K2(1011):</strong> B0 (d'=0) = [K1, K2] (Full).</li>
+                                <li><strong>Insert K3(0110):</strong> Overflow on B0 (d'=d=0) &rarr; <strong>Directory doubles to d=1</strong> (0, 1). Split B0 into B0(0, d'=1)=[K1(0010), K3(0110)] and B1(1, d'=1)=[K2(1011)].</li>
+                                <li><strong>Insert K4(0001):</strong> Maps to 0 &rarr; B0 overflows (d'=d=1) &rarr; <strong>Directory doubles to d=2</strong> (00, 01, 10, 11). Split B0 into B00(00, d'=2)=[K1(0010), K4(0001)] and B01(01, d'=2)=[K3(0110)]. Entries 10 &amp; 11 both point to B1(1, d'=1)=[K2(1011)].</li>
+                                <li><strong>Insert K5(1100):</strong> Maps to 11 &rarr; goes into B1(1, d'=1) = [K2(1011), K5(1100)] (no split needed!).</li>
+                                <li><strong>Insert K6(0011):</strong> Maps to 00 &rarr; B00 overflows (d'=d=2) &rarr; <strong>Directory doubles to d=3</strong> (8 entries: 000..111). Split B00 into <strong>B000(000, d'=3)=[K4(0001)]</strong> and <strong>B001(001, d'=3)=[K1(0010), K6(0011)]</strong>.</li>
+                            </ol>
+                        </li>
+                    </ul>
+                `
+            },
+            {
+                id: 8,
+                qNo: "Q.8",
+                topic: "Priority Queues — Leftist Trees (C Implementation & Complexity)",
+                difficulty: "HARD",
+                marks: 10,
+                bl: "L4",
+                co: "CO5",
+                promptHtml: `
+                    <p>Write a complete, modular <strong>C program</strong> to implement a <strong>Min-Leftist Tree</strong> supporting <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">meld()</code>, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">insert()</code>, and <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">deleteMin()</code> operations. Prove mathematically that for a height-biased leftist tree containing <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">n</code> internal nodes, the length of the rightmost path from the root to an external node is at most <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">floor(log2(n + 1))</code>, and justify how this guarantees <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">O(log n)</code> worst-case time complexity for <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">meld()</code>.</p>
+                `,
+                evaluationKeyHtml: `
+                    <div class="space-y-2.5 text-slate-700">
+                        <div>
+                            <strong>1. Modular C Implementation (5 Marks):</strong>
+                            <pre class="mt-1 p-3 bg-slate-900 text-slate-100 rounded-lg font-mono text-xs overflow-x-auto leading-relaxed">typedef struct Node {
+    int key, shortest;
+    struct Node *left, *right;
+} Node;
+
+Node* meld(Node* a, Node* b) {
+    if (!a) return b;
+    if (!b) return a;
+    if (a-&gt;key &gt; b-&gt;key) { Node* t = a; a = b; b = t; }
+    a-&gt;right = meld(a-&gt;right, b);
+    if (!a-&gt;left || a-&gt;left-&gt;shortest &lt; a-&gt;right-&gt;shortest) {
+        Node* t = a-&gt;left; a-&gt;left = a-&gt;right; a-&gt;right = t;
+    }
+    a-&gt;shortest = a-&gt;right ? a-&gt;right-&gt;shortest + 1 : 1;
+    return a;
+}
+Node* insert(Node* root, int key) {
+    Node* nn = (Node*)malloc(sizeof(Node));
+    nn-&gt;key = key; nn-&gt;shortest = 1; nn-&gt;left = nn-&gt;right = NULL;
+    return meld(root, nn);
+}
+Node* deleteMin(Node* root, int* minOut) {
+    if (!root) return NULL;
+    *minOut = root-&gt;key;
+    Node* merged = meld(root-&gt;left, root-&gt;right);
+    free(root);
+    return merged;
+}</pre>
+                        </div>
+                        <div>
+                            <strong>2. Mathematical Proof &amp; $O(\\log n)$ Justification (5 Marks):</strong>
+                            <p class="mt-1 text-xs leading-relaxed">
+                                Let $r = \\text{shortest}(\\text{root})$ be the rightmost path length from the root to an external node. By the leftist property, no external node can appear in the top $r$ levels (levels $1$ through $r$), so the top $r$ levels form a complete binary tree containing at least $\\sum_{i=0}^{r-1} 2^i = 2^r - 1$ internal nodes.<br>
+                                Therefore, $n \\ge 2^r - 1 \\implies 2^r \\le n + 1 \\implies r \\le \\lfloor \\log_2(n + 1) \\rfloor$.<br>
+                                Because <code>meld(A, B)</code> descends exclusively along the rightmost paths of $A$ and $B$, the number of recursive calls is bounded by $r_A + r_B \\le \\lfloor \\log_2(n_A + 1) \\rfloor + \\lfloor \\log_2(n_B + 1) \\rfloor = O(\\log n)$. Since <code>insert()</code> and <code>deleteMin()</code> perform $O(1)$ work plus one <code>meld()</code>, all three operations run in $O(\\log n)$ worst-case time.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                qNo: "Q.9",
+                topic: "Priority Queues — Double-Ended Priority Queues (Min-Max Heap)",
+                difficulty: "HARD",
+                marks: 10,
+                bl: "L4",
+                co: "CO5",
+                promptHtml: `
+                    <p>Design and explain the structure of a <strong>Double-Ended Priority Queue</strong> using a <strong>Min-Max Heap</strong>. Construct a Min-Max Heap by inserting the elements <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono text-xs text-indigo-800">{45, 18, 72, 12, 34, 60, 85, 9, 25, 50}</code> sequentially, showing the <strong>min-level</strong> and <strong>max-level</strong> invariants. Trace both <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">deleteMin()</code> and <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">deleteMax()</code> operations on the resulting structure.</p>
+                `,
+                evaluationKeyHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>Min-Max Heap Design &amp; Invariants (3 Marks):</strong> A complete binary tree stored in an array (1-indexed) where levels alternate between <strong>min-levels</strong> (even depths $0, 2, 4, \\dots$) and <strong>max-levels</strong> (odd depths $1, 3, 5, \\dots$). Every node $x$ on a min-level has a key $\\le$ all descendants; every node $y$ on a max-level has a key $\\ge$ all descendants. The global minimum is at index <code>1</code>; the global maximum is at index <code>2</code> or <code>3</code>.</li>
+                        <li><strong>Sequential Construction Trace (4 Marks):</strong>
+                            <div class="mt-1 p-2.5 bg-white rounded-lg border border-slate-200 font-mono text-xs">
+                                &bull; Insert 45, 18 &rarr; 18 &lt; 45 (swap to root) &rarr; [18, 45]<br>
+                                &bull; Insert 72, 12 &rarr; 12 bubbles up min-levels &rarr; [12, 45, 72, 18]<br>
+                                &bull; Insert 34, 60, 85 &rarr; 85 &gt; parent 72 (max-level), swaps &rarr; [12, 45, 85, 18, 34, 60, 72]<br>
+                                &bull; Insert 9 &rarr; 9 &lt; grandparent 18 &amp; root 12 &rarr; bubbles to root &rarr; [9, 45, 85, 12, 34, 60, 72, 18]<br>
+                                &bull; Insert 25, 50 &rarr; 50 &gt; parent 34 (max-level), swaps &rarr; <strong>Final Array (1..10): [9, 50, 85, 12, 45, 60, 72, 18, 25, 34]</strong>
+                            </div>
+                        </li>
+                        <li><strong>Tracing <code>deleteMin()</code> and <code>deleteMax()</code> (3 Marks):</strong>
+                            <br>&bull; <code>deleteMin()</code>: Removes root <code>9</code>; moves last element <code>34</code> to index 1; trickles down min-levels by swapping with smallest child/grandchild <code>12</code> (index 4), then <code>18</code> (index 8) &rarr; <strong>[12, 50, 85, 18, 45, 60, 72, 34, 25]</strong>.
+                            <br>&bull; <code>deleteMax()</code>: Removes max element <code>85</code> at index 3 (max-level); moves last element <code>25</code> to index 3; trickles down max-levels comparing with children/grandchildren (<code>72</code> at index 7 &gt; <code>25</code>) &rarr; swaps <code>25</code> with <code>72</code> &rarr; <strong>[12, 50, 72, 18, 45, 60, 25, 34]</strong>.
+                        </li>
+                    </ul>
+                `
+            },
+            {
+                id: 10,
+                qNo: "Q.10",
+                topic: "Graphs — Connected Components & Articulation Points (DFS)",
+                difficulty: "HARD",
+                marks: 10,
+                bl: "L5",
+                co: "CO5",
+                promptHtml: `
+                    <p>Explain how <strong>Depth-First Search (DFS)</strong> is applied to find <strong>connected components</strong> and <strong>articulation points</strong> in an undirected graph using discovery time <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">dfn[u]</code> and lowest reachable ancestor <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">low[u]</code>. Write a <strong>C algorithm</strong> to determine all connected components of a disconnected graph, and evaluate the <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">dfn</code> and <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">low</code> values for every vertex of the graph <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">V = {0, 1, 2, 3, 4, 5, 6}</code> with edges <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{(0,1), (0,2), (1,2), (2,3), (3,4), (3,5), (4,5), (5,6)}</code> starting DFS at vertex <strong>0</strong>.</p>
+                `,
+                evaluationKeyHtml: `
+                    <div class="space-y-2.5 text-slate-700">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong><code>dfn[u]</code>, <code>low[u]</code> &amp; Articulation Point Criteria (3 Marks):</strong>
+                                <code>dfn[u]</code> is the DFS visitation timestamp of vertex $u$. <code>low[u] = min(dfn[u], min{low[w] | w is DFS child of u}, min{dfn[v] | (u,v) is a back-edge})</code>. Vertex $u$ is an <strong>articulation point</strong> iff: (1) $u$ is the DFS root and has $\\ge 2$ DFS tree children, OR (2) $u$ is a non-root vertex having at least one child $w$ with <code>low[w] &ge; dfn[u]</code>.</li>
+                        </ul>
+                        <div>
+                            <strong>Connected Components C Algorithm (3 Marks):</strong>
+                            <pre class="mt-1 p-2.5 bg-slate-900 text-slate-100 rounded-lg font-mono text-xs overflow-x-auto">void connectedComponents(Node* adj[], int n) {
+    int visited[MAX] = {0}, comp = 0;
+    for (int v = 0; v &lt; n; v++) {
+        if (!visited[v]) {
+            printf("Component %d: ", ++comp);
+            dfs(adj, v, visited);
+            printf("\\n");
+        }
+    }
+}</pre>
+                        </div>
+                        <div>
+                            <strong><code>dfn</code> &amp; <code>low</code> Evaluation Table (DFS from 0: 0&rarr;1&rarr;2&rarr;3&rarr;4&rarr;5&rarr;6) (4 Marks):</strong>
+                            <div class="mt-1 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                                <table class="w-full font-mono text-xs text-center">
+                                    <thead class="bg-slate-100 border-b border-slate-200">
+                                        <tr>
+                                            <th class="p-1.5">Vertex (u)</th>
+                                            <th class="p-1.5">0</th>
+                                            <th class="p-1.5">1</th>
+                                            <th class="p-1.5">2</th>
+                                            <th class="p-1.5">3</th>
+                                            <th class="p-1.5">4</th>
+                                            <th class="p-1.5">5</th>
+                                            <th class="p-1.5">6</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="p-1.5 font-bold text-slate-700">dfn[u]</td>
+                                            <td class="p-1.5">1</td>
+                                            <td class="p-1.5">2</td>
+                                            <td class="p-1.5">3</td>
+                                            <td class="p-1.5">4</td>
+                                            <td class="p-1.5">5</td>
+                                            <td class="p-1.5">6</td>
+                                            <td class="p-1.5">7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-1.5 font-bold text-indigo-700">low[u]</td>
+                                            <td class="p-1.5">1</td>
+                                            <td class="p-1.5">1</td>
+                                            <td class="p-1.5">1</td>
+                                            <td class="p-1.5">4</td>
+                                            <td class="p-1.5">4</td>
+                                            <td class="p-1.5">4</td>
+                                            <td class="p-1.5">7</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="mt-1.5 text-xs font-semibold text-rose-700">
+                                Identified Articulation Points: Vertex <strong>2</strong> (child 3 has low[3]=4 &ge; dfn[2]=3), Vertex <strong>3</strong> (child 4 has low[4]=4 &ge; dfn[3]=4), and Vertex <strong>5</strong> (child 6 has low[6]=7 &ge; dfn[5]=6).
+                            </p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Application State
+        let currentDifficultyFilter = "ALL";
+        let currentSearchQuery = "";
+        let attemptedIds = new Set();
+        let allKeysExpanded = false;
+
+        // DOM References
+        const usnGrid = document.getElementById("usn-grid");
+        const questionsContainer = document.getElementById("questions-container");
+        const emptyState = document.getElementById("empty-state");
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search-btn");
+        const filterTabs = document.querySelectorAll(".filter-tab");
+        const practicedCountText = document.getElementById("practiced-count-text");
+        const practicedMarksText = document.getElementById("practiced-marks-text");
+        const practiceProgressBar = document.getElementById("practice-progress-bar");
+        const resetProgressBtn = document.getElementById("reset-progress-btn");
+        const toggleAllKeysBtn = document.getElementById("toggle-all-keys-btn");
+        const toggleAllKeysLabel = document.getElementById("toggle-all-keys-label");
+        const printBtn = document.getElementById("print-btn");
+
+        // Blueprint Modal References
+        const blueprintModal = document.getElementById("blueprint-modal");
+        const blueprintModalBtn = document.getElementById("blueprint-modal-btn");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const modalDoneBtn = document.getElementById("modal-done-btn");
+
+        /**
+         * Builds the 10-box interactive USN input strip with auto-advance and backspace support.
+         */
+        function initUSNGrid() {
+            usnGrid.innerHTML = "";
+            for (let i = 0; i < 10; i++) {
+                const input = document.createElement("input");
+                input.type = "text";
+                input.id = `usn-${i}`;
+                input.maxLength = 1;
+                input.setAttribute("aria-label", `USN character ${i + 1}`);
+                input.className = "w-6 h-7 sm:w-7 sm:h-8 text-center font-mono text-xs sm:text-sm font-bold uppercase bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500";
+
+                input.addEventListener("input", (e) => {
+                    e.target.value = e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+                    if (e.target.value && i < 9) {
+                        document.getElementById(`usn-${i + 1}`).focus();
+                    }
+                });
+
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Backspace" && !e.target.value && i > 0) {
+                        document.getElementById(`usn-${i - 1}`).focus();
+                    }
+                });
+
+                usnGrid.appendChild(input);
+            }
+        }
+
+        /**
+         * Returns badge styling classes based on question difficulty tier.
+         */
+        function getDifficultyBadgeStyle(difficulty) {
+            if (difficulty === "EASY") {
+                return "bg-emerald-100 text-emerald-800 border-emerald-200";
+            } else if (difficulty === "MEDIUM") {
+                return "bg-amber-100 text-amber-800 border-amber-200";
+            }
+            return "bg-rose-100 text-rose-800 border-rose-200";
+        }
+
+        /**
+         * Renders the filtered list of question cards.
+         */
+        function renderQuestions() {
+            const query = currentSearchQuery.trim().toLowerCase();
+
+            const filtered = questionsData.filter((q) => {
+                const matchesDifficulty = currentDifficultyFilter === "ALL" || q.difficulty === currentDifficultyFilter;
+                if (!matchesDifficulty) return false;
+                if (!query) return true;
+
+                const searchableText = `${q.qNo} ${q.topic} ${q.difficulty} ${q.bl} ${q.promptHtml} ${q.evaluationKeyHtml}`.toLowerCase();
+                return searchableText.includes(query);
+            });
+
+            questionsContainer.innerHTML = "";
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            filtered.forEach((q) => {
+                const isAttempted = attemptedIds.has(q.id);
+                const card = document.createElement("article");
+                card.className = `question-card bg-white rounded-2xl border ${isAttempted ? "border-emerald-300 ring-1 ring-emerald-100" : "border-slate-200/90"} shadow-sm overflow-hidden transition-all animate-fade-in`;
+
+                card.innerHTML = `
+                    <!-- Card Header -->
+                    <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold">${q.qNo}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getDifficultyBadgeStyle(q.difficulty)}">${q.difficulty}</span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-800">${q.topic}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono text-xs font-bold">
+                                ${String(q.marks).padStart(2, "0")} Marks
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 font-mono text-xs font-semibold">
+                                ${q.bl} &bull; ${q.co}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Body (Question Prompt) -->
+                    <div class="p-5 sm:p-6 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                        ${q.promptHtml}
+                    </div>
+
+                    <!-- Card Action Footer -->
+                    <div class="no-print px-5 py-3 bg-slate-50/50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none group">
+                            <input type="checkbox" class="attempt-checkbox w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" data-id="${q.id}" ${isAttempted ? "checked" : ""}>
+                            <span class="text-xs font-semibold ${isAttempted ? "text-emerald-700" : "text-slate-600 group-hover:text-slate-900"}">
+                                ${isAttempted ? "Practiced & Completed" : "Mark as Attempted / Practiced"}
+                            </span>
+                        </label>
+
+                        <button type="button" class="toggle-key-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 transition-colors" data-target="key-panel-${q.id}" aria-expanded="${allKeysExpanded ? "true" : "false"}">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <span class="key-btn-label">${allKeysExpanded ? "Hide Evaluation Key" : "Show Evaluation Key"}</span>
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Scheme of Evaluation / Key Panel -->
+                    <div id="key-panel-${q.id}" class="eval-key-panel ${allKeysExpanded ? "" : "hidden"} px-5 sm:px-6 py-4 bg-indigo-50/40 border-t border-indigo-100 text-xs sm:text-sm leading-relaxed">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider">Scheme of Evaluation</span>
+                            <span class="text-xs font-semibold text-indigo-900">Key Points &amp; Solution Breakdown (${q.marks} Marks)</span>
+                        </div>
+                        ${q.evaluationKeyHtml}
+                    </div>
+                `;
+
+                questionsContainer.appendChild(card);
+            });
+
+            attachCardEventListeners();
+        }
+
+        /**
+         * Binds events for individual card checkboxes and evaluation key toggles.
+         */
+        function attachCardEventListeners() {
+            document.querySelectorAll(".attempt-checkbox").forEach((checkbox) => {
+                checkbox.addEventListener("change", (e) => {
+                    const qId = Number(e.target.dataset.id);
+                    if (e.target.checked) {
+                        attemptedIds.add(qId);
+                    } else {
+                        attemptedIds.delete(qId);
+                    }
+                    updatePracticeProgress();
+                    renderQuestions();
+                });
+            });
+
+            document.querySelectorAll(".toggle-key-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const panelId = btn.dataset.target;
+                    const panel = document.getElementById(panelId);
+                    const label = btn.querySelector(".key-btn-label");
+                    const isHidden = panel.classList.contains("hidden");
+
+                    if (isHidden) {
+                        panel.classList.remove("hidden");
+                        label.textContent = "Hide Evaluation Key";
+                        btn.setAttribute("aria-expanded", "true");
+                    } else {
+                        panel.classList.add("hidden");
+                        label.textContent = "Show Evaluation Key";
+                        btn.setAttribute("aria-expanded", "false");
+                    }
+                });
+            });
+        }
+
+        /**
+         * Updates the self-assessment progress bar and practiced marks counter.
+         */
+        function updatePracticeProgress() {
+            const totalQuestions = questionsData.length;
+            const totalPossibleMarks = questionsData.reduce((acc, q) => acc + q.marks, 0);
+
+            const practicedCount = attemptedIds.size;
+            const practicedMarks = questionsData
+                .filter((q) => attemptedIds.has(q.id))
+                .reduce((acc, q) => acc + q.marks, 0);
+
+            const percentage = Math.round((practicedMarks / totalPossibleMarks) * 100);
+
+            practicedCountText.textContent = `${practicedCount} / ${totalQuestions} Attempted`;
+            practicedMarksText.textContent = `${practicedMarks} / ${totalPossibleMarks} Marks`;
+            practiceProgressBar.style.width = `${percentage}%`;
+        }
+
+        // Difficulty Filter Tabs
+        filterTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                currentDifficultyFilter = tab.dataset.filter;
+
+                filterTabs.forEach((t) => {
+                    t.classList.remove("bg-slate-900", "text-white", "active");
+                    if (t.dataset.filter === "ALL") {
+                        t.classList.add("bg-slate-100", "text-slate-700");
+                    }
+                });
+
+                if (tab.dataset.filter === "ALL") {
+                    tab.classList.remove("bg-slate-100", "text-slate-700");
+                }
+                tab.classList.add("bg-slate-900", "text-white", "active");
+
+                renderQuestions();
+            });
+        });
+
+        // Search Input Listeners
+        searchInput.addEventListener("input", (e) => {
+            currentSearchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !currentSearchQuery);
+            renderQuestions();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            currentSearchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderQuestions();
+        });
+
+        document.getElementById("reset-filters-btn").addEventListener("click", () => {
+            currentDifficultyFilter = "ALL";
+            currentSearchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            filterTabs[0].click();
+        });
+
+        // Reset Practice Progress
+        resetProgressBtn.addEventListener("click", () => {
+            attemptedIds.clear();
+            updatePracticeProgress();
+            renderQuestions();
+        });
+
+        // Global Reveal / Collapse All Evaluation Keys
+        toggleAllKeysBtn.addEventListener("click", () => {
+            allKeysExpanded = !allKeysExpanded;
+            toggleAllKeysLabel.textContent = allKeysExpanded ? "Collapse All Keys" : "Reveal All Keys";
+            renderQuestions();
+        });
+
+        // Print Button
+        printBtn.addEventListener("click", () => {
+            window.print();
+        });
+
+        // Blueprint Modal Controls
+        function openBlueprintModal() {
+            blueprintModal.classList.remove("hidden");
+            blueprintModal.classList.add("flex");
+        }
+        function closeBlueprintModal() {
+            blueprintModal.classList.add("hidden");
+            blueprintModal.classList.remove("flex");
+        }
+        blueprintModalBtn.addEventListener("click", openBlueprintModal);
+        closeModalBtn.addEventListener("click", closeBlueprintModal);
+        modalDoneBtn.addEventListener("click", closeBlueprintModal);
+        blueprintModal.addEventListener("click", (e) => {
+            if (e.target === blueprintModal) closeBlueprintModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !blueprintModal.classList.contains("hidden")) {
+                closeBlueprintModal();
+            }
+        });
+
+        // Initialize App on Load
+        window.addEventListener("DOMContentLoaded", () => {
+            initUSNGrid();
+            updatePracticeProgress();
+            renderQuestions();
+        });
+    </script>
+</body>
+</html>
